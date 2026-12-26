@@ -2,7 +2,7 @@
   "Author": "yurammaruy",
   "Name": "Tak&LOV",
   "InternalName": "TakLOV",
-  "AssemblyVersion": "1.0.0.0",
+  "AssemblyVersion": "1.1.0.0",
   "Punchline": "Traduz o chat para português e suas mensagens para inglês.",
   "Description": "Traduz o chat do FFXIV para português e permite escrever em português, revisar a tradução em inglês e só então enviar. Usa a sua chave de API do Google (Gemini ou Cloud Translation). Comandos: /taklov, /tll <texto>, /tls <texto>, /tlsp <texto>.",
   "ApplicableVersion": "any",

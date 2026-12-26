@@ -1,6 +1,6 @@
 <p align="center"><img src="images/banner.png" alt="Tak&amp;LOV" width="100%"></p>
 
-<p align="center">[Português](README.md) · [English](README.en.md) · **日本語** · [Deutsch](README.de.md) · [Français](README.fr.md)</p>
+<p align="center"><a href='README.md'>Português</a> · <a href='README.en.md'>English</a> · <b>日本語</b> · <a href='README.de.md'>Deutsch</a> · <a href='README.fr.md'>Français</a></p>
 
 <h3 align="center">ゲームを離れずにエオルゼア中の人と話そう、クポ！</h3>
 
@@ -36,6 +36,7 @@ https://raw.githubusercontent.com/yurammaruy/TakLOV/main/repo.json
 | `/tls` | 翻訳して現在のチャンネルにすぐ送信 |
 | `/tlsp` | 翻訳してパーティにすぐ送信 |
 | `/tll` | ウィンドウで翻訳し、確認してから送信 |
+| `/tlc` | マークしたプレイヤーだけのチャットを開く |
 | `/taklov` | プラグインのウィンドウを開く |
 
 <details><summary>🎯 プレイヤーのマーク</summary>

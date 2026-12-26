@@ -1,6 +1,6 @@
 <p align="center"><img src="images/banner.png" alt="Tak&amp;LOV" width="100%"></p>
 
-<p align="center">[Português](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · **Français**</p>
+<p align="center"><a href='README.md'>Português</a> · <a href='README.en.md'>English</a> · <a href='README.ja.md'>日本語</a> · <a href='README.de.md'>Deutsch</a> · <b>Français</b></p>
 
 <h3 align="center">Discutez avec tout Éorzéa sans quitter le jeu, kupo !</h3>
 
@@ -36,6 +36,7 @@ https://raw.githubusercontent.com/yurammaruy/TakLOV/main/repo.json
 | `/tls` | Traduit et envoie tout de suite, dans le canal actuel |
 | `/tlsp` | Traduit et envoie au groupe |
 | `/tll` | Traduit dans une fenêtre pour relire |
+| `/tlc` | Ouvre le chat des seuls joueurs marqués |
 | `/taklov` | Ouvre la fenêtre du plugin |
 
 <details><summary>🎯 Marquer des joueurs</summary>

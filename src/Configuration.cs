@@ -25,6 +25,8 @@ public sealed class Configuration : IPluginConfiguration
     public bool ShowChatButton { get; set; } = true;
     public float ButtonOffsetX { get; set; }
     public float ButtonOffsetY { get; set; }
+    public bool ShowMarkedWindow { get; set; } = true;
+    public bool PrintInGameChat { get; set; }
     public int SendChannel { get; set; }
     public string TellTarget { get; set; } = string.Empty;
 

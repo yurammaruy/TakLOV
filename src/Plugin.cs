@@ -33,6 +33,7 @@ public sealed class Plugin : IDalamudPlugin
     private readonly WindowSystem windows = new("TakLOV");
     private readonly MainWindow window;
     private readonly ChatBarButton chatButton;
+    private readonly MarkedWindow markedWindow;
     private DateTime lastError = DateTime.MinValue;
     private volatile bool disposed;
     private int pending;
@@ -48,6 +49,12 @@ public sealed class Plugin : IDalamudPlugin
         window = new MainWindow(this);
         windows.AddWindow(window);
         chatButton = new ChatBarButton(this);
+        markedWindow = new MarkedWindow(this);
+        windows.AddWindow(markedWindow);
+        Commands.AddHandler("/tlc", new CommandInfo((_, _) => markedWindow.Toggle())
+        {
+            HelpMessage = "Abre ou fecha o chat dos jogadores marcados.",
+        });
 
         Commands.AddHandler("/taklov", new CommandInfo((_, _) => window.Toggle())
         {
@@ -78,6 +85,8 @@ public sealed class Plugin : IDalamudPlugin
     public void Save() => Interface.SavePluginConfig(Config);
 
     private void Open() => window.IsOpen = true;
+
+    public void OpenMarkedWindow() => markedWindow.IsOpen = true;
 
     private void OnTranslateCommand(string command, string args)
     {
@@ -151,31 +160,40 @@ public sealed class Plugin : IDalamudPlugin
 
     private void OnChatMessage(IHandleableChatMessage message)
     {
-        if (!Config.TranslateChat || string.IsNullOrWhiteSpace(Config.ApiKey))
-            return;
         if (!Config.Channels!.Contains(message.LogKind))
             return;
-        if (Config.OnlyMarked)
-        {
-            var (name, world) = SenderOf(message);
-            if (!IsMarked(name, world))
-                return;
-        }
-        else if (!Config.TranslateOwnMessages && message.SourceKind == XivChatRelationKind.LocalPlayer)
-        {
+
+        var (name, world) = SenderOf(message);
+        var marked = IsMarked(name, world);
+        if (Config.OnlyMarked ? !marked
+            : !Config.TranslateOwnMessages && message.SourceKind == XivChatRelationKind.LocalPlayer && !marked)
             return;
-        }
+
+        // Sem janela nem chat do jogo para mostrar, não gasta a cota traduzindo.
+        if (!marked && !Config.PrintInGameChat)
+            return;
 
         // Copia o texto agora: o objeto da mensagem não deve ser usado depois do evento.
         var text = message.Message.TextValue.Trim();
+        if (text.Length == 0)
+            return;
         var sender = message.Sender.TextValue;
         var channel = ChannelName(message.LogKind);
-        if (text.Length < 2 || !text.Any(char.IsLetter))
-            return;
 
-        // Evita acumular pedidos em cidades muito movimentadas.
-        if (pending >= 20)
+        // A linha entra na janela já na ordem de chegada; o texto é preenchido depois.
+        var line = marked ? markedWindow.Add(channel, name.Length > 0 ? name : sender) : null;
+
+        var canTranslate = Config.TranslateChat && !string.IsNullOrWhiteSpace(Config.ApiKey)
+            && text.Length >= 2 && text.Any(char.IsLetter);
+
+        // O limite evita acumular pedidos em cidades muito movimentadas.
+        if (!canTranslate || pending >= 20)
+        {
+            if (line != null)
+                line.Text = text;
             return;
+        }
+
         System.Threading.Interlocked.Increment(ref pending);
 
         _ = Task.Run(async () =>
@@ -183,7 +201,11 @@ public sealed class Plugin : IDalamudPlugin
             try
             {
                 var translated = await Translator.TranslateAsync(text, Config.ChatSource, Config.ChatTarget);
-                if (!disposed && !string.Equals(translated, text, StringComparison.OrdinalIgnoreCase))
+                if (line != null)
+                    line.Text = translated;
+
+                if (!disposed && Config.PrintInGameChat
+                    && !string.Equals(translated, text, StringComparison.OrdinalIgnoreCase))
                 {
                     var who = sender.Length > 0 ? $"{sender}: " : string.Empty;
                     await Framework.RunOnFrameworkThread(
@@ -195,6 +217,8 @@ public sealed class Plugin : IDalamudPlugin
             }
             catch (Exception e)
             {
+                if (line != null)
+                    line.Text = $"{text} (sem tradução)";
                 Log.Warning(e.Message);
                 if (!disposed && DateTime.UtcNow - lastError > TimeSpan.FromMinutes(1))
                 {
@@ -306,6 +330,7 @@ public sealed class Plugin : IDalamudPlugin
         Interface.UiBuilder.OpenMainUi -= Open;
         Commands.RemoveHandler("/taklov");
         Commands.RemoveHandler("/tll");
+        Commands.RemoveHandler("/tlc");
         Commands.RemoveHandler("/tls");
         Commands.RemoveHandler("/tlsp");
         windows.RemoveAllWindows();

@@ -1,6 +1,6 @@
 <p align="center"><img src="images/banner.png" alt="Tak&amp;LOV" width="100%"></p>
 
-<p align="center">[Português](README.md) · [English](README.en.md) · [日本語](README.ja.md) · **Deutsch** · [Français](README.fr.md)</p>
+<p align="center"><a href='README.md'>Português</a> · <a href='README.en.md'>English</a> · <a href='README.ja.md'>日本語</a> · <b>Deutsch</b> · <a href='README.fr.md'>Français</a></p>
 
 <h3 align="center">Chatte mit ganz Eorzea, ohne das Spiel zu verlassen, kupo!</h3>
 
@@ -36,6 +36,7 @@ https://raw.githubusercontent.com/yurammaruy/TakLOV/main/repo.json
 | `/tls` | Übersetzt und sendet sofort im aktuellen Kanal |
 | `/tlsp` | Übersetzt und sendet an die Gruppe |
 | `/tll` | Übersetzt in einem Fenster zum Prüfen |
+| `/tlc` | Öffnet den Chat nur mit markierten Spielern |
 | `/taklov` | Öffnet das Plugin-Fenster |
 
 <details><summary>🎯 Spieler markieren</summary>

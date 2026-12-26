@@ -245,6 +245,16 @@ public sealed class MainWindow : Window
             plugin.Save();
         }
 
+        if (ImGui.Button("Abrir chat dos marcados"))
+            plugin.OpenMarkedWindow();
+
+        var inGame = Config.PrintInGameChat;
+        if (ImGui.Checkbox("Mostrar a tradução também no chat do jogo", ref inGame))
+        {
+            Config.PrintInGameChat = inGame;
+            plugin.Save();
+        }
+
         if (ImGui.Button("Marcar jogador selecionado"))
             playerStatus = plugin.MarkTarget() ? string.Empty : "Selecione um jogador no jogo primeiro.";
 
